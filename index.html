@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Snehmilan 2026 | Home in the Heart | Invitation</title>
 <meta name="description" content="You are invited to Snehmilan 2026, the APC Surat alumni meet, on 25 and 26 December 2026. Home in the Heart.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snehmilan 2026">
+<meta property="og:title" content="Snehmilan 2026 | Home in the Heart">
+<meta property="og:description" content="You are invited to the APC Surat alumni meet on 25 and 26 December 2026.">
+<meta property="og:url" content="https://pritpatel865.github.io/Inivitation_snehmilan_2026_surat/">
+<meta property="og:image" content="https://pritpatel865.github.io/Inivitation_snehmilan_2026_surat/apc-building.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3a0f18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500;1,700&family=Mukta:wght@400;600&family=Noto+Sans+Gujarati:wght@600;800&display=swap">
@@ -314,12 +321,19 @@ const SONG="song1.mp3";
 const $=id=>document.getElementById(id),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let au=null;
 if(SONG){au=new Audio(SONG);au.loop=true;au.preload="auto";au.addEventListener("error",()=>{au=null;$("mu").hidden=true})}
+const mu=$("mu");
+function label(){mu.textContent=(!au||au.paused||au.muted)?"Play music":"Sound on"}
+function startMusic(){if(!au)return;au.muted=false;const r=au.play();if(r&&r.catch)r.catch(()=>{});label()}
+if(au){["playing","pause","volumechange"].forEach(ev=>au.addEventListener(ev,label))}
 $("open").onclick=()=>{
   document.body.classList.add("open");$("gate").classList.add("go");
-  if(au){au.play().then(()=>{$("mu").hidden=false}).catch(()=>{})}
+  if(au){mu.hidden=false;label();startMusic()}
   if(!rm){burst(innerWidth/2,innerHeight*.5);setTimeout(()=>$("hint").classList.add("on"),3800);setTimeout(()=>$("hint").classList.remove("on"),9000)}
 };
-$("mu").onclick=()=>{if(!au)return;au.muted=!au.muted;$("mu").textContent=au.muted?"Sound off":"Sound on"};
+/* if the browser blocked or delayed autoplay, the first tap anywhere starts the music */
+document.addEventListener("pointerdown",()=>{if(au&&document.body.classList.contains("open")&&au.paused&&!userPaused)startMusic()});
+let userPaused=false;
+mu.onclick=e=>{e.stopPropagation();if(!au)return;if(au.paused||au.muted){userPaused=false;startMusic()}else{userPaused=true;au.pause()}label()};
 
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.18});
