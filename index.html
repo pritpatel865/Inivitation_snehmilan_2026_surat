@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Snehmilan 2026 | Home in Heart | Invitation</title>
-<meta name="description" content="You are invited to Snehmilan 2026, the APC Surat alumni meet, on 25 and 26 December 2026. Home in Heart.">
+<title>Snehmilan 2026 | Home in the Heart | Invitation</title>
+<meta name="description" content="You are invited to Snehmilan 2026, the APC Surat alumni meet, on 25 and 26 December 2026. Home in the Heart.">
 <meta name="theme-color" content="#3a0f18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500;1,700&family=Mukta:wght@400;600&family=Noto+Sans+Gujarati:wght@600;800&display=swap">
@@ -52,6 +52,15 @@ section{position:relative;padding:54px 22px 54px 4.4rem}
 @keyframes pulse{0%{box-shadow:0 4px 0 #8a5f1b,0 0 0 0 #e7c16acc}100%{box-shadow:0 4px 0 #8a5f1b,0 0 0 20px #e7c16a00}}
 #open:focus-visible,#mu:focus-visible,.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cover small{color:#f4e3b5aa;font-size:.9rem}
+
+/* soft light behind the crest so it reads on maroon */
+.cover .crest{width:136px;height:136px;flex:none;padding:19px;object-fit:contain;border-radius:0;background:radial-gradient(circle closest-side,#fffaf0 0 80%,#f6dfa6 88%,#e7c16a00 100%);filter:none}
+
+.curt{position:fixed;top:0;bottom:0;width:51%;z-index:45;pointer-events:none;background:repeating-linear-gradient(90deg,#4d1120 0 14px,#8a2336 32px,#4d1120 50px);transition:transform 2.2s 1s cubic-bezier(.7,0,.2,1)}
+.curt.l{left:0}.curt.r{right:0}
+body.open .curt.l{transform:translateX(-102%)}body.open .curt.r{transform:translateX(102%)}
+.part{font:700 1.7rem var(--hand);color:var(--gold);letter-spacing:.08em}
+.mem.in{transform:rotate(-1.5deg)!important}.mem.rr.in{transform:rotate(1.5deg)!important}
 
 /* ---- hero ---- */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -128,6 +137,12 @@ body.open .ecg path{animation:draw 3.2s 1.2s ease-out forwards,pulseline 2.4s 4.
 .scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity 1s}
 .scr canvas.done{opacity:0;pointer-events:none}
 
+.ph,.fr{width:100%;background:#fffdf6;padding:7px;box-shadow:4px 6px 0 #6e1b2a22,0 6px 18px #0003;margin:18px 0}
+.ph{height:auto}
+.fr img{width:100%;height:auto}
+.fr figcaption{font-size:1.15rem;padding:6px 0 2px}
+.cd[hidden]{display:none}
+
 /* ---- invite ---- */
 .fin h2{font-size:clamp(2rem,9vw,2.8rem)}
 .card{background:var(--paper);border:2px solid var(--maroon);border-radius:14px;padding:18px 14px;margin:20px 0;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6.5px #a87a2688;position:relative}
@@ -140,6 +155,26 @@ body.open .ecg path{animation:draw 3.2s 1.2s ease-out forwards,pulseline 2.4s 4.
 footer{padding:6px 22px 46px 4.4rem;font-size:.9rem;color:var(--ink);opacity:.75}
 footer img{width:64px;margin-bottom:6px}
 
+.card p{margin:6px 0}
+.card .big{font:700 1.65rem var(--hand);color:var(--maroon)}
+.card hr{border:0;border-top:1px dashed var(--gold);margin:14px 15%}
+.fin .who{margin-top:16px;font-size:1.25rem}
+
+.joys{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.joy{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px 14px;border-radius:70px 70px 14px 14px;background:linear-gradient(#8a2336,#4d1120);box-shadow:inset 0 0 0 4px #6e1b2a,inset 0 0 0 5.5px #e7c16a99,0 6px 14px #0003;line-height:1.4}
+.joy i{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#fff6dc;font:2.1rem/1 sans-serif}
+.joy b{font:700 1.1rem/1.25 var(--hand);color:#f6dfa6}
+.joy span{font:600 .85rem/1.5 var(--gu);color:#fff3d8}
+.joy.in i{animation:hop 1s .8s 2}
+.joy.diya.in i{animation:glow 1.2s .8s 3}
+.joy.plate.in i{animation:slide 1s .5s both}
+.joy.cam.in i{animation:flash .7s 1s 2}
+@keyframes hop{50%{transform:translateY(-10px) rotate(10deg)}}
+@keyframes glow{50%{box-shadow:0 0 22px 10px #ffc94d}}
+@keyframes slide{from{transform:translateX(-50px) rotate(-90deg);opacity:0}}
+@keyframes flash{30%{box-shadow:0 0 30px 20px #fff}}
+@media (prefers-reduced-motion:reduce){.joy i{animation:none!important}}
+
 /* ---- reveal on scroll ---- */
 .rv,.rl,.rr,.rz{opacity:0;transition:opacity 1s var(--d,0s),transform 1.1s var(--d,0s) cubic-bezier(.2,.7,.2,1)}
 .rv{transform:translateY(30px)}.rl{transform:translateX(-50px)}.rr{transform:translateX(50px)}.rz{transform:scale(.8)}
@@ -147,7 +182,7 @@ footer img{width:64px;margin-bottom:6px}
 .note.rl.in{transform:rotate(-1.2deg)!important}.note.rr.in{transform:rotate(1.2deg)!important}
 
 #bg,#fx{position:fixed;inset:0;pointer-events:none}
-#bg{z-index:2}#fx{z-index:60}
+#bg{z-index:55}#fx{z-index:60}
 main{z-index:1}
 #mu{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--maroon);color:#f6dfa6;border:1.5px solid var(--goldl);border-radius:99px;padding:6px 14px;font:700 1rem var(--hand);cursor:pointer}
 #hint{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;font:700 1rem var(--hand);color:#f6dfa6;background:var(--maroon);border-radius:99px;padding:6px 14px;opacity:0;transition:opacity 1s;pointer-events:none}
@@ -166,32 +201,33 @@ main{z-index:1}
 <canvas id="fx" aria-hidden="true"></canvas>
 <p id="hint">Tap anywhere for hearts ♥</p>
 
+<div class="curt l" aria-hidden="true"></div><div class="curt r" aria-hidden="true"></div>
 <div id="gate" role="dialog" aria-label="Invitation">
   <div class="cover">
     <img class="crest" src="logo.png" alt="APC Surat">
-    <img class="ml" src="meet-logo.png" alt="Home in Heart">
+    <img class="ml" src="meet-logo.png" alt="Home in the Heart">
     <p class="t1">Snehmilan 2026</p>
-    <p class="t2">Home in Heart</p>
+    <p class="t2">Home in the Heart</p>
     <button id="open">Open the invitation</button>
-    <small>Best with sound on</small>
+    <small>🎵 Turn your sound on</small>
+    
   </div>
 </div>
 
 <main>
 <section class="hero">
   <img class="h crest" style="--d:.4s" src="logo.png" alt="APC Surat">
-  <img class="h ml" style="--d:.7s" src="meet-logo.png" alt="Home in Heart">
+  <img class="h ml" style="--d:.7s" src="meet-logo.png" alt="Home in the Heart">
   <p class="h kick" style="--d:1s">you are invited to</p>
   <h1 class="h" style="--d:1.1s">Snehmilan 2026</h1>
-  <p class="h gu" style="--d:1.2s;font-size:1.4rem">સ્નેહમિલન · હૃદયમાં ઘર</p>
-  <p class="h script" style="--d:1.3s">Home in Heart</p>
+  <p class="h gu" style="--d:1.2s;font-size:1.4rem">APC પૂર્વ વિદ્યાર્થી સ્નેહ સંમેલન</p>
+  <p class="h script" style="--d:1.3s">Home in the Heart<br><span style="font-size:.65em">A Bond Beyond Years</span></p>
   <svg class="h ecg" style="--d:1.4s" viewBox="0 0 300 44" aria-hidden="true"><path d="M2 26 H70 L80 22 L90 26 H118 L126 30 L136 4 L146 42 L154 22 L160 26 H210 L218 26 L226 30 L234 12 L242 36 L248 26 H298"/></svg>
   <div class="h dates" style="--d:1.6s">
     <div class="stub"><b>25</b><span>DEC</span></div>
     <span class="amp">and</span>
     <div class="stub"><b>26</b><span>DEC</span></div>
   </div>
-  <p class="h where" style="--d:1.8s">APC Surat · 2026</p>
   <p class="h cue" style="--d:2.2s">Scroll down ↓</p>
 </section>
 
@@ -212,61 +248,60 @@ main{z-index:1}
 </section>
 
 <section class="act">
-  <p class="kick rv">the first page</p>
-  <h2 class="gu rv">એક ઘર, જે હૃદયમાં વસે છે...</h2>
-  <p class="hand rv" style="font-size:1.6rem">THE HOME...</p>
-  <div class="note rl">
-    <p class="t">The morning bell. The long corridor. The cupboard we shared and the friends we never had to introduce ourselves to.</p>
-  </div>
-  <div class="note r rr">
-    <p class="t">We left, but the place never left us. It moved in. It stayed in our hearts.</p>
-  </div>
-  <div class="lit rz" id="lit">
-    <button id="hb" aria-label="Tap the heart to light up the home">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path class="shape" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2.1 0 3.8 1.2 5.6 3.3C13.8 6.2 15.5 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/>
-        <path class="house" d="M7.6 13.2 12 9.4l4.4 3.8M8.6 12.4v3.6h6.8v-3.6M11 16v-2.4h2V16"/>
-      </svg>
-      <span class="ring"></span><span class="ring"></span>
-    </button>
-    <span class="lab">Tap the heart to light the home</span>
-  </div>
+  <p class="part rv">THE HOME...</p>
+  <h2 class="gu rv">ઘરથી દૂર હૃદયમાં એક ઘર...</h2>
+  <img class="ph rz" src="apc-building.jpg" alt="APC Surat Chhatralaya">
 </section>
 
 <section class="act">
-  <p class="kick rv">the second page</p>
-  <h2 class="gu rv">સમય વીત્યો, સ્નેહ નહીં...</h2>
-  <p class="hand rv" style="font-size:1.6rem">WHAT STAYED...</p>
-  <ul class="vals" id="vals">
-    <li style="--i:1"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>Friendship</li>
-    <li style="--i:2"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>Discipline</li>
-    <li style="--i:3"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>Laughter</li>
-    <li style="--i:4"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>Prayer</li>
-    <li style="--i:5"><svg viewBox="0 0 24 24"><use href="#hs"/></svg>Gratitude</li>
-  </ul>
-  <div class="scr rv" style="--d:.2s">
-    <div class="under">Welcome home.<small>Your seat is kept. Come as you are.</small></div>
-    <canvas id="sc" role="img" aria-label="Scratch the card to reveal: Welcome home"></canvas>
+  <p class="part rv">THE FOUNDATION...</p>
+  <h2 class="gu rv">બ્રહ્મવિદ્યાની કોલેજ</h2>
+  <img class="ph rl" src="yogiji_Maharaj.jpg" alt="Yogiji Maharaj">
+</section>
+
+<section class="act">
+  <p class="part rv">THE GROWTH...</p>
+  <h2 class="gu rv">સત્સંગ · શિક્ષણ · વ્યક્તિત્વ વિકાસ</h2>
+  <img class="ph rr" src="pramukhswami.jpg" alt="Pramukh Swami Maharaj">
+</section>
+
+<section class="act">
+  <p class="part rv">THE MEMORIES...</p>
+  <h2 class="gu rv">સત્પુરુષ સાથેની અવિસ્મરણીય સ્મૃતિ</h2>
+  <img class="ph mem rl" src="2022_04_30_029_Kanad.jpg" alt="APC Surat memories">
+  <img class="ph mem rr" src="2022_04_30_026_Kanad.jpg" alt="APC Surat memories">
+  <img class="ph mem rz" src="2022_04_30_009_Kanad.jpg" alt="APC Surat memories">
+</section>
+
+<section class="act">
+  <p class="part rv">THE CELEBRATION...</p>
+  <h2 class="gu rv">રમત, મસ્તી અને જૂની યાદો</h2>
+  <div class="joys">
+    <div class="joy rz diya" style="--d:0.0s"><i>🪔</i><b>Satsang sabha</b><span>ફરી એ જ સભા, એ જ આનંદ</span></div>
+    <div class="joy rz plate" style="--d:0.2s"><i>🍽️</i><b>Party</b><span>જૂની ગમ્મત સાથેની મોજ</span></div>
+    <div class="joy rz art" style="--d:0.0s"><i>🎶</i><b>Cultural programme</b><span>સૂર, તાલ અને ઉમંગ</span></div>
+    <div class="joy rz bat" style="--d:0.2s"><i>🏏</i><b>Sports</b><span>ફરી એ જ ટીમ, એ જ જોશ</span></div>
+    <div class="joy rz pop" style="--d:0.0s"><i>🎉</i><b>Fun &amp; games</b><span>હોસ્ટેલની એ જ મસ્તી</span></div>
+    <div class="joy rz cam" style="--d:0.2s"><i>📸</i><b>Group photo</b><span>ફરી એક યાદગાર ક્લિક</span></div>
   </div>
 </section>
 
 <section class="fin">
-  <p class="kick rz">the last page</p>
   <h2 class="hand rz">You are invited</h2>
-  <p class="script rv" style="font-size:1.6rem;margin-top:-2px">to come home, for two days</p>
-  <dl class="card rv">
-    <dt>When</dt><dd>25 and 26 December 2026<br>Final arrival: 25 December, 6:00 PM</dd>
-    <dt>Where</dt><dd>APC Surat</dd>
-    <dt>Theme</dt><dd>Home in Heart</dd>
-  </dl>
-  <p class="rv" style="margin-bottom:10px">Please complete your registration and choose your T-shirt size in the app.</p>
-  <a class="cta rv" href="https://snehmilan.bvmsetu.in" target="_blank" rel="noopener">Complete your registration</a>
-  <p class="who rv"><small>With love from</small>The Snehmilan 2026 organizers<br>and your APC family</p>
+  <div class="card rv">
+    <p class="big">25 – 26 December 2026</p>
+    <p>Final arrival: 25 Dec, 6:00&nbsp;PM<br>APC Surat</p>
+    <hr>
+    <p class="kick">Welcomed by</p>
+    <p><b>P. Uttamprakashswami<br>P. Gurunishthswami<br>Chhatralay Parivar</b></p>
+  </div>
+  <a class="cta rv" href="https://snehmilan.bvmsetu.in" target="_blank" rel="noopener">Register &amp; choose T-shirt size</a>
+  <p class="who rv">With love, APC family</p>
 </section>
 
 <footer>
   <img src="logo.png" alt="APC Surat">
-  <p>Snehmilan 2026 · Home in Heart</p>
+  <p>Snehmilan 2026 · Home in the Heart</p>
 </footer>
 </main>
 
@@ -274,8 +309,8 @@ main{z-index:1}
 <button id="mu" hidden aria-label="Toggle music">Sound on</button>
 
 <script>
-/* Put your own song next to this file and name it song.mp3. With no file, the sound button stays hidden. */
-const SONG="song.mp3";
+/* Put your own song next to this file and name it song1.mp3. With no file, the sound button stays hidden. */
+const SONG="song1.mp3";
 const $=id=>document.getElementById(id),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let au=null;
 if(SONG){au=new Audio(SONG);au.loop=true;au.preload="auto";au.addEventListener("error",()=>{au=null;$("mu").hidden=true})}
@@ -328,29 +363,6 @@ function loop(){
 if(!rm)loop();
 document.addEventListener("click",e=>{if(!document.body.classList.contains("open")||e.target.closest("button,a,#sc"))return;burst(e.clientX,e.clientY)});
 
-/* tap the heart to light up the home */
-const lit=$("lit");let onceLit=false,litTimer;
-function light(){if(onceLit)return;onceLit=true;clearTimeout(litTimer);lit.classList.add("on");const r=lit.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>burst(r.left+r.width/2,r.top+r.height/2),700)}
-$("hb").onclick=light;
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();litTimer=setTimeout(light,6000)}},{threshold:.6}).observe(lit);
-
-/* scratch to reveal */
-const sc=$("sc"),sg=sc.getContext("2d"),under=document.querySelector(".scr .under");let sdone=false,sdown=false,sw=0,lx=0,ly=0,sm=0,sauto;
-function autoScratch(){clearTimeout(sauto);sauto=setTimeout(()=>{if(!sdone&&!sdown)reveal()},6000)}
-function sinit(){
-  if(sdone)return;const w=under.clientWidth,h=under.clientHeight;if(!w||w===sw)return;sw=w;sc.width=w;sc.height=h;
-  sg.globalCompositeOperation="source-over";const g=sg.createLinearGradient(0,0,w,h);g.addColorStop(0,"#8a2336");g.addColorStop(1,"#5a1322");sg.fillStyle=g;sg.fillRect(0,0,w,h);
-  sg.strokeStyle="#e7c16a88";sg.lineWidth=2;sg.strokeRect(8,8,w-16,h-16);
-  sg.fillStyle="#f6dfa6";sg.font="700 "+Math.max(20,w/12)+"px Kalam,cursive";sg.textAlign="center";sg.textBaseline="middle";sg.fillText("Scratch to reveal \u2665",w/2,h/2);
-}
-sinit();addEventListener("resize",sinit);document.fonts&&document.fonts.ready.then(()=>{sw=0;sinit()});
-const spt=e=>{const r=sc.getBoundingClientRect();return[(e.clientX-r.left)*sc.width/r.width,(e.clientY-r.top)*sc.height/r.height]};
-function cleared(){const d=sg.getImageData(0,0,sc.width,sc.height).data;let c=0,n=0;for(let i=3;i<d.length;i+=64){n++;if(d[i]<40)c++}return c/n}
-function reveal(){sdone=true;sc.classList.add("done");const r=under.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
-sc.addEventListener("pointerdown",e=>{if(sdone)return;clearTimeout(sauto);sdown=true;sc.setPointerCapture(e.pointerId);sg.globalCompositeOperation="destination-out";sg.lineWidth=44;sg.lineCap=sg.lineJoin="round";[lx,ly]=spt(e);sg.beginPath();sg.moveTo(lx,ly);sg.lineTo(lx+.1,ly);sg.stroke()});
-sc.addEventListener("pointermove",e=>{if(!sdown||sdone)return;const[x,y]=spt(e);sg.beginPath();sg.moveTo(lx,ly);sg.lineTo(x,y);sg.stroke();lx=x;ly=y;if(++sm%5===0&&cleared()>=.3)reveal()});
-sc.addEventListener("pointerup",()=>{sdown=false;if(!sdone){if(cleared()>=.3)reveal();else autoScratch()}});
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();autoScratch()}},{threshold:.6}).observe(document.querySelector(".scr"));
 </script>
 </body>
 </html>
